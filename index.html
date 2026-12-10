@@ -2,140 +2,466 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>মেসেঞ্জার</title>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARCHER AI</title>
+<meta name="claude:search" content="ARCHER AI is a voice-talking assistant app with a neon dark interface and a glowing particle orb. You teach it questions and answers in its Memory, then talk or type to it and it replies in text and voice, in Bengali or English. It can also open apps, search, keep a task list and learn from book pages. Similar to a Jarvis-style voice assistant.">
 <style>
+:root{--bg:#030807;--g:#22ff88;--c:#19e6d0;--o:#ff8a2a;--r:#ff3b6b;--t:#d8fff0;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#0b141a;color:#e9edef;font-family:'Noto Sans Bengali',system-ui,sans-serif;overflow:hidden}
-.scr{position:fixed;inset:0;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1f2c34;font-size:18px}
-header b{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-header button{background:none;border:0;color:#e9edef;font-size:22px;padding:4px 8px}
-#code{font-size:12px;color:#8696a0;padding:8px 14px;background:#111b21}
-#code u{color:#00a884}
-#list{flex:1;overflow:auto}
-.ct{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #ffffff10}
-.av{width:46px;height:46px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
-.ct div.t{flex:1;min-width:0}.ct .n{font-size:17px}.ct .l{font-size:13px;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ct .m{font-size:12px;color:#8696a0;text-align:right}.bd{display:inline-block;background:#00a884;color:#06201a;border-radius:999px;padding:1px 8px;font-weight:700;margin-top:4px}
-.empty{padding:40px 24px;text-align:center;color:#8696a0;line-height:1.7}
-#fab{position:absolute;right:18px;bottom:22px;width:58px;height:58px;border-radius:18px;border:0;background:#00a884;color:#06201a;font-size:30px;box-shadow:0 4px 14px #000a}
-#msgs{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:4px;background:#0b141a}
-.b{max-width:78%;padding:7px 10px 4px;border-radius:10px;font-size:16px;line-height:1.35;word-wrap:break-word;white-space:pre-wrap}
-.b small{display:block;text-align:right;font-size:11px;color:#ffffff99;margin-top:2px}
-.b.me{align-self:flex-end;background:#005c4b;border-top-right-radius:2px}.b.th{align-self:flex-start;background:#202c33;border-top-left-radius:2px}
-#bar{display:flex;gap:8px;padding:8px;background:#1f2c34}
-#inp{flex:1;border:0;border-radius:999px;padding:12px 16px;font:inherit;font-size:16px;background:#2a3942;color:#e9edef;outline:0}
-#snd{width:48px;border:0;border-radius:50%;background:#00a884;color:#06201a;font-size:20px}
-.ov{position:fixed;inset:0;z-index:9;background:#0b141aee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}
-.ov input{width:100%;max-width:300px;padding:14px;border-radius:12px;border:0;font:inherit;font-size:18px;background:#2a3942;color:#fff;text-align:center;outline:0}
-.ov button.p{background:#00a884;color:#06201a;border:0;border-radius:999px;padding:13px 32px;font:inherit;font-size:18px;font-weight:700}
-#call{background:#000;padding:0;gap:0;justify-content:flex-end}
-#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
-#lv{position:absolute;top:14px;right:14px;width:28%;max-width:130px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#222;border:2px solid #fff4;transform:scaleX(-1)}
-#cinfo{position:absolute;top:18px;left:0;right:0;font-size:20px;text-shadow:0 2px 6px #000}
-#ctl{position:relative;display:flex;gap:18px;padding:26px}
-#ctl button{width:62px;height:62px;border-radius:50%;border:0;font-size:26px;background:#ffffff33;color:#fff}
-#ctl button.off{background:#fff;color:#000}#ctl #end{background:#e53935}
-.rb{display:flex;gap:30px}.rb button{width:72px;height:72px;border-radius:50%;border:0;font-size:32px;color:#fff}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#323b41;padding:10px 18px;border-radius:999px;font-size:14px;z-index:20;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}
-.hide{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{max-width:440px;margin:0 auto;padding:12px 14px 20px;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+header b{letter-spacing:2px;font-size:13px;margin:0 auto}
+#mn{width:38px;height:38px;border-radius:9px;border:1.5px solid var(--g);background:#000;color:var(--g);font-size:19px}
+#mic{width:38px;height:38px;border-radius:9px;border:0;background:var(--g);box-shadow:0 0 14px var(--g);font-size:18px}
+#mic.on{background:var(--r);box-shadow:0 0 16px var(--r)}
+.box{border:1.5px solid var(--g);border-radius:12px;padding:10px 12px;box-shadow:0 0 12px #22ff8850 inset,0 0 8px #22ff8840}
+.box h6,.row h6{margin:0 0 6px;font-size:10px;letter-spacing:1.5px;color:var(--g)}
+.tr{display:flex;gap:10px;font-size:13px;line-height:1.45;height:92px}
+.tr>div{flex:1;overflow-y:auto}.tr small{display:block;font-size:9px;letter-spacing:1px;color:var(--g);font-weight:800;margin-bottom:3px}
+.tr>div:last-child{text-align:right}
+.stage{position:relative;height:250px;margin-top:6px}
+.stage svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.nodes{position:absolute;left:0;top:14px;width:112px;display:flex;flex-direction:column;gap:14px}
+.nodes button{height:36px;border-radius:20px;background:#000;color:#fff;font-weight:800;font-size:10px;letter-spacing:1px;display:flex;align-items:center;gap:7px;padding:0 8px;border:1.5px solid}
+.nodes i{width:20px;height:20px;border-radius:50%;border:2px solid;display:block;flex:none}
+#orb{position:absolute;right:-6px;top:0;width:250px;height:250px}
+#st{position:absolute;right:62px;top:182px;font-size:9px;letter-spacing:2px;color:var(--g);font-weight:800}
+#ctl{display:flex;gap:8px;margin:0 0 0 30px}
+#vm{height:32px;padding:0 14px;border-radius:18px;border:1.5px solid var(--g);background:#000;color:#fff;font-weight:800;font-size:10px;letter-spacing:1px}
+#vm.on{background:var(--g);color:#000;box-shadow:0 0 14px var(--g)}#vm.on span::before{content:'● '}
+#stop{margin:0;height:32px;padding:0 18px;border-radius:18px;border:1.5px solid var(--r);background:#000;color:#fff;font-weight:800;font-size:10px;letter-spacing:1px}
+.cbar{display:flex;gap:8px;margin-top:14px}
+.cbar input{flex:1;min-width:0;padding:12px 14px;border-radius:22px;border:1.5px solid var(--g);background:#000;color:#fff;font-size:15px;outline:none;box-shadow:0 0 10px #22ff8830}
+.cbar input:focus{box-shadow:0 0 14px #22ff88aa}
+.cbar #bk{background:#000;border:1.5px solid var(--g);font-size:17px}
+.cbar button{width:46px;border-radius:50%;border:0;background:var(--g);color:#000;font-size:18px;font-weight:800}
+.lbtn{width:100%;margin-top:10px;padding:13px;border-radius:14px;border:1.5px solid var(--o);background:#1a0f05;color:#fff;font-weight:800;font-size:14px}
+@media(min-width:760px){#sheet{align-items:center}#panel{border-radius:18px;max-height:86vh;max-width:560px}}
+@media(min-width:900px){
+ body{max-width:1000px;display:grid;grid-template-columns:1fr 412px;grid-template-areas:"hd hd" "tr st" "cb st" "lc sp" "rw rw";column-gap:28px;align-content:start;padding-top:22px}
+ header{grid-area:hd}.box{grid-area:tr}.stage{grid-area:st}.cbar{grid-area:cb;align-self:start}#lc{grid-area:lc}#ctl{grid-area:sp;justify-self:start}.row{grid-area:rw}
+ .tr{height:190px}
+}
+.mh{color:var(--c);font-size:12px;letter-spacing:1px;margin:18px 0 6px;font-weight:800}
+.mr{font-size:13px;line-height:1.55;padding:7px 0;border-bottom:1px solid #12382b}.mr b{color:var(--g)}.mr i{font-style:normal;color:#9fd}
+.chip{display:inline-block;margin:5px 5px 0 0;padding:8px 12px;border-radius:16px;border:1.5px solid var(--o);background:#000;color:#fff;font-size:12px;font-weight:700}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1;min-width:0}
+.hl div{font-size:11px;font-weight:700;border-left:2px solid var(--c);padding-left:6px;margin:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk{border:1.5px solid #4a6;border-radius:12px;padding:10px;cursor:pointer}
+.bar{height:3px;background:#234;margin:6px 0 10px;border-radius:3px}.bar i{display:block;height:3px;background:var(--c);width:0;border-radius:3px;transition:width .4s}
+.tk .i{font-size:11px;font-weight:700;margin:7px 0}.d{text-decoration:line-through;opacity:.5}
+.dim{font-size:11px;opacity:.6}
+#sheet{position:fixed;inset:0;background:#000d;display:none;align-items:flex-end;z-index:9}
+#sheet.show{display:flex}
+#panel{width:100%;max-width:440px;margin:0 auto;max-height:82vh;overflow:auto;background:#06110d;border:1.5px solid var(--g);border-radius:18px 18px 0 0;padding:16px 16px 24px}
+#panel h3{margin:0 0 10px;font-size:13px;letter-spacing:2px;color:var(--g)}
+#panel p{font-size:13px;line-height:1.5;margin:6px 0}
+#panel input,#panel select,#panel textarea,#panel .s{width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--g);background:#000;color:#fff;font-size:14px;margin:6px 0}
+#panel .s{background:var(--g);color:#000;font-weight:800;border:0}
+.f{display:flex;gap:6px;align-items:flex-start}#panel textarea{min-height:110px;font-family:inherit;resize:vertical}.f input{flex:1}.f button{width:44px;height:42px;border-radius:10px;border:1.5px solid var(--g);background:#000;font-size:16px;flex:none}.f button.on{background:var(--r)}
+.qa{border:1px solid #1c5;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13px;position:relative;padding-right:34px}
+.qa b{color:var(--c)}.qa u{position:absolute;right:10px;top:8px;text-decoration:none;color:var(--r);font-size:16px;cursor:pointer}
+.m{padding:7px 10px;border-radius:10px;margin:6px 0;font-size:13px;background:#0b2a20;max-width:88%}.m.u{margin-left:auto;background:#10303a}
 </style>
 </head>
 <body>
-<div id="home" class="scr">
-  <header><b>💬 মেসেঞ্জার</b><span id="st" style="font-size:12px;color:#8696a0">সংযোগ হচ্ছে…</span></header>
-  <div id="code"></div>
-  <div id="list"></div>
-  <button id="fab">＋</button>
+<header><button id="mn" aria-label="menu">☰</button><b>ARCHER AI</b><button id="mic" aria-label="mic">🎤</button></header>
+
+<div class="box"><h6 data-k="tr"></h6>
+<div class="tr"><div><small data-k="ar"></small><span id="art"></span></div><div><small data-k="you"></small><span id="yot">…</span></div></div></div>
+
+<div class="stage">
+<svg viewBox="0 0 360 250" preserveAspectRatio="none" fill="none" stroke-width="2.5">
+<path d="M112 32 H140 Q150 32 150 46 L150 100 Q150 112 165 112 H200" stroke="#19e6d0"/>
+<path d="M112 82 H138 Q148 82 148 94 L148 106 Q148 116 165 116 H200" stroke="#ff8a2a"/>
+<path d="M112 132 H138 Q148 132 148 122 L148 120 Q148 118 165 118 H200" stroke="#fff"/>
+<path d="M112 182 H140 Q150 182 150 170 L150 134 Q150 122 165 122 H200" stroke="#22ff88"/>
+</svg>
+<div class="nodes">
+<button data-p="memory" style="border-color:var(--c)"><i style="border-color:var(--c)"></i><span data-k="mem"></span></button>
+<button data-p="chat" style="border-color:var(--o)"><i style="border-color:var(--o)"></i><span data-k="chat"></span></button>
+<button data-p="soul" style="border-color:#ddd"><i style="border-color:#ddd"></i><span data-k="soul"></span></button>
+<button data-p="settings" style="border-color:var(--g)"><i style="border-color:var(--g)"></i><span data-k="set"></span></button>
 </div>
-<div id="chat" class="scr hide">
-  <header><button id="back">←</button><b id="cn"></b><button id="vc">🎥</button><button id="ac">📞</button></header>
-  <div id="msgs"></div>
-  <div id="bar"><input id="inp" placeholder="মেসেজ লিখুন" autocomplete="off"><button id="snd">➤</button></div>
+<canvas id="orb" width="500" height="500"></canvas>
+<div id="st"></div>
 </div>
-<div id="call" class="ov hide"><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted></video><div id="cinfo"></div>
-  <div id="ctl"><button id="mic">🎤</button><button id="cam">📷</button><button id="end">📵</button></div></div>
-<div id="ring" class="ov hide"><div style="font-size:64px">📞</div><div id="rn" style="font-size:22px"></div><div class="rb"><button id="acc" style="background:#00a884">✔</button><button id="dec" style="background:#e53935">✖</button></div></div>
-<div id="dlg" class="ov hide"><div id="dt" style="font-size:20px"></div><input id="di"><button class="p" id="dok">ঠিক আছে</button></div>
-<div id="toast"></div>
+<div id="ctl"><button id="stop">■ &nbsp;<span data-k="stop"></span></button><button id="vm"><span data-k="vm"></span></button></div>
+
+<div class="cbar"><button id="bk" aria-label="book">📷</button><input id="mi" type="text" enterkeyhint="send" autocomplete="off"><button id="ms" aria-label="send">➤</button></div>
+
+<div id="lc"></div>
+
+<div class="row">
+<div class="hl"><h6 data-k="saved"></h6><div id="hl"></div></div>
+<div class="tk" id="tk"><h6><span data-k="tasks"></span> <span id="tl"></span></h6><div class="bar"><i id="pb"></i></div><div id="tlist"></div></div>
+</div>
+
+<div id="sheet"><div id="panel"></div></div>
 
 <script>
-const $=id=>document.getElementById(id),LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let me=LS('mm_me',null),ct=LS('mm_ct',[]),hist=LS('mm_h',{}),unread={},openId=null,peer,conns={},call=null,stream=null,ringT=null,pend=null;
-const gen=()=>[...Array(6)].map(()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.random()*31|0]).join('');
-const tm=ts=>new Date(ts).toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});
-function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e.t);e.t=setTimeout(()=>e.style.opacity=0,2600)}
-function beep(f,d=.1){try{const a=beep.a=beep.a||new(window.AudioContext||webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
-function ask(title,ph,cb,val=''){$('dt').textContent=title;const i=$('di');i.placeholder=ph;i.value=val;$('dlg').classList.remove('hide');setTimeout(()=>i.focus(),50);
-  $('dok').onclick=()=>{const v=i.value.trim();if(!v)return;$('dlg').classList.add('hide');cb(v)}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-/* contacts & messages */
-const rid=p=>p.slice(3),nameOf=id=>(ct.find(c=>c.id==id)||{name:id}).name;
-function ensure(id,name){let c=ct.find(x=>x.id==id);if(!c){ct.push({id,name:name||'বন্ধু '+id,auto:!name})}else if(name&&c.auto){c.name=name;c.auto=false}SV('mm_ct',ct)}
-function addMsg(id,o){(hist[id]=hist[id]||[]).push(o);SV('mm_h',hist);if(openId==id)renderMsgs();renderHome()}
-function renderHome(){
-  $('code').innerHTML='আপনার কোড: <u id="cc">'+me.id+'</u> (ট্যাপ করে কপি করুন) — বন্ধুকে এটা দিন';
-  $('cc').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(me.id);toast('কোড কপি হয়েছে')};
-  const l=$('list');l.innerHTML='';
-  if(!ct.length){l.innerHTML='<div class="empty">কোনো চ্যাট নেই।<br>নিচে ＋ চেপে বন্ধুর কোড দিন।<br>বন্ধুকেও আপনার কোড দিন।</div>';return}
-  const last=c=>(hist[c.id]||[]).slice(-1)[0];
-  [...ct].sort((a,b)=>((last(b)||{}).ts||0)-((last(a)||{}).ts||0)).forEach(c=>{const m=last(c),d=document.createElement('div');d.className='ct';
-    d.innerHTML='<div class="av"></div><div class="t"><div class="n"></div><div class="l"></div></div><div class="m"></div>';
-    d.querySelector('.av').textContent=c.name[0];d.querySelector('.n').textContent=c.name;d.querySelector('.l').textContent=m?m.x:'চ্যাট শুরু করুন';
-    d.querySelector('.m').innerHTML=(m?tm(m.ts):'')+(unread[c.id]?'<br><span class="bd">'+unread[c.id]+'</span>':'');
-    d.onclick=()=>openChat(c.id);l.appendChild(d)})}
-function openChat(id){openId=id;unread[id]=0;$('cn').textContent=nameOf(id);$('home').classList.add('hide');$('chat').classList.remove('hide');renderMsgs();getConn(id).catch(()=>{})}
-function renderMsgs(){const box=$('msgs');box.innerHTML='';(hist[openId]||[]).forEach(m=>{const d=document.createElement('div');d.className='b '+(m.m?'me':'th');d.textContent=m.x;
-  const s=document.createElement('small');s.textContent=tm(m.ts)+(m.m?(m.s==2?' ✓✓':m.s==1?' ✓':m.s==-1?' ⚠':' 🕓'):'');d.appendChild(s);box.appendChild(d)});box.scrollTop=box.scrollHeight}
+/* ===== ভাষা / Language ===== */
+const T={
+bn:{tr:'ট্রান্সক্রিপ্ট',ar:'আর্চার',you:'আপনি',mem:'মেমরি',chat:'চ্যাট',soul:'সোল',set:'সেটিংস',stop:'থামান',saved:'শেখানো প্রশ্ন',tasks:'আজকের কাজ',left:'বাকি',
+idle:'অপেক্ষা',listening:'শুনছি',speaking:'বলছি',hello:'আমি আর্চার। মেমরিতে প্রশ্ন ও উত্তর শেখান, তারপর আমাকে জিজ্ঞেস করুন।',
+noMic:'এই ব্রাউজারে ভয়েস ইনপুট নেই। চ্যাটে লিখে জিজ্ঞেস করুন।',noSaved:'এখনও কিছু শেখানো হয়নি',noTasks:'কোনো কাজ নেই',
+q:'প্রশ্ন',a:'উত্তর',save:'সেভ করুন',clear:'সব মুছুন',teach:'নতুন প্রশ্ন–উত্তর শেখান',opening:'খুলছি:',vm:'কথোপকথন',vmHi:'বলুন, আমি শুনছি।',vmBye:'ঠিক আছে, কথোপকথন বন্ধ করলাম।',vmEnd:'কিছু শুনতে পাইনি, তাই কথোপকথন বন্ধ করলাম।',vmDenied:'মাইকের অনুমতি দেওয়া হয়নি।',bkT:'বই থেকে শেখা',bkD:'বইয়ের পাতার ছবি তুলুন বা বাছুন। আমি লেখা পড়ে নেব, আপনি ঠিক করে সেভ করুন। তারপর ওই বিষয়ে প্রশ্ন করলে বই থেকে সবচেয়ে মিলে যাওয়া অংশ খুঁজে উত্তর দেব।',bkName:'বইয়ের নাম বা বিষয় (যেমন Trading)',bkPhoto:'📷 ছবি তুলুন বা বাছুন',bkNet:'ছবি পড়তে প্রথমবার ইন্টারনেট লাগে',bkText:'পড়া লেখা (দরকারে ঠিক করুন, বা সরাসরি পেস্ট করুন)',bkSave:'বই থেকে শিখুন',bkSaved:'টি অংশ শেখা হয়েছে',bkList:'শেখা বই',bkNone:'এখনও কোনো বই শেখানো হয়নি',bkRead:'পড়ছি',bkErr:'ছবি পড়া যায়নি। ইন্টারনেট ও ছবির স্পষ্টতা দেখুন, অথবা লেখা সরাসরি পেস্ট করুন।',bkParts:'অংশ',bkEmpty:'লেখা খালি আছে',vlang:'ভয়েস শোনার ভাষা',vui:'অ্যাপের ভাষা অনুযায়ী',noCall:'কম্পিউটারে ফোন কল করা যায় না। ফোনে ব্যবহার করুন।',lockhint:'পিন দিয়ে লক করলে অন্য কেউ শেখানো প্রশ্ন–উত্তর মুছতে বা বদলাতে পারবে না।',pinPh:'পিন (কমপক্ষে ৪টি সংখ্যা)',setpin:'পিন দিয়ে লক করুন',unlock:'আনলক করুন',locked:'🔒 লক করা আছে। দেখা, খোঁজা ও ব্যাকআপ নেওয়া যাবে। মুছতে, বদলাতে বা নতুন শেখাতে পিন লাগবে।',opened:'🔓 আনলক আছে। প্যানেল বন্ধ করলে আবার লক হবে।',rmpin:'লক সরিয়ে দিন',wrong:'ভুল পিন',pinShort:'কমপক্ষে ৪টি অক্ষর দিন',pinSet:'লক চালু হয়েছে। পিনটা লিখে রাখুন।',total:'মোট শেখানো উত্তর',search:'খুঁজুন…',exp:'ব্যাকআপ নিন',imp:'ফাইল থেকে ঢোকান',sure:'নিশ্চিত? আবার চাপুন',imported:'টি যোগ হয়েছে',fmt:'ফাইলের নিয়ম: প্রতি লাইনে  প্রশ্ন১ | প্রশ্ন২ => উত্তর  (অথবা JSON ফাইল)',hint:'প্রতি লাইনে একটি করে প্রশ্ন লিখুন। সব প্রশ্নের উত্তর হবে একটাই।',variants:'টি প্রশ্ন',empty:'প্রশ্ন ও উত্তর দুটোই লিখুন',done:'শেখা হয়েছে',
+typeHere:'এখানে লিখুন…',send:'পাঠান',lang:'ভাষা',voiceOut:'ভয়েস উত্তর',on:'চালু',off:'বন্ধ',soulD:'কোনো প্রশ্নের উত্তর শেখানো না থাকলে আমি যা বলব:',
+fb:'এই প্রশ্নের উত্তর আমাকে শেখানো হয়নি। মেমরিতে গিয়ে শেখান।',newTask:'নতুন কাজ',add:'যোগ করুন',ok:'সেভ হয়েছে',count:'টি'},
+en:{tr:'TRANSCRIPT',ar:'ARCHER',you:'YOU',mem:'MEMORY',chat:'CHAT',soul:'SOUL',set:'SETTINGS',stop:'STOP',saved:'TAUGHT QUESTIONS',tasks:'TODAY TASKS',left:'left',
+idle:'IDLE',listening:'LISTENING',speaking:'SPEAKING',hello:'I am Archer. Teach me questions and answers in Memory, then ask me.',
+noMic:'Voice input is not available in this browser. Type in Chat instead.',noSaved:'Nothing taught yet',noTasks:'No tasks',
+q:'Question',a:'Answer',save:'Save',clear:'Delete all',teach:'Teach a new question and answer',opening:'Opening',vm:'CONVERSATION',vmHi:'Go ahead, I am listening.',vmBye:'Okay, conversation stopped.',vmEnd:'I heard nothing, so I stopped the conversation.',vmDenied:'Microphone permission was not given.',bkT:'Learn from a book',bkD:'Take or choose a photo of a book page. I read the text, you fix it and save. Then when you ask about that topic I find the best matching part of the book and answer.',bkName:'Book name or topic (e.g. Trading)',bkPhoto:'📷 Take or choose a photo',bkNet:'Reading photos needs internet the first time',bkText:'Text read (edit if needed, or paste text directly)',bkSave:'Learn from this',bkSaved:' parts learned',bkList:'Books learned',bkNone:'No book taught yet',bkRead:'Reading',bkErr:'Could not read the photo. Check internet and photo clarity, or paste the text directly.',bkParts:'parts',bkEmpty:'The text is empty',vlang:'Voice listening language',vui:'Same as app language',noCall:'Phone calls are not available on a computer. Use it on a phone.',lockhint:'Lock with a PIN so nobody else can delete or change the taught questions and answers.',pinPh:'PIN (at least 4 digits)',setpin:'Lock with PIN',unlock:'Unlock',locked:'🔒 Locked. You can view, search and back up. A PIN is needed to delete, change or teach.',opened:'🔓 Unlocked. It locks again when you close this panel.',rmpin:'Remove lock',wrong:'Wrong PIN',pinShort:'Enter at least 4 characters',pinSet:'Lock is on. Write the PIN down.',total:'Total answers taught',search:'Search…',exp:'Backup (export)',imp:'Import from file',sure:'Sure? Tap again',imported:' added',fmt:'File format: one line each:  question1 | question2 => answer  (or a JSON file)',hint:'Write one question per line. All of them will share the same answer.',variants:' questions',empty:'Please enter both a question and an answer',done:'Learned',
+typeHere:'Type here…',send:'Send',lang:'Language',voiceOut:'Voice replies',on:'On',off:'Off',soulD:'What I say when I have not been taught the answer:',
+fb:'I have not been taught the answer to this question. Go to Memory and teach me.',newTask:'New task',add:'Add',ok:'Saved',count:''}
+};
+let BKP=[],binv=new Map(),mem=[],uidc=0,exact=new Map(),inv=new Map(),db=null,chat=S.get('chat',[]),tasks=S.get('tasks',[]);
+let unlocked=false;
+let cfg=Object.assign({lang:'bn',speak:true,fb:{},pin:''},S.get('cfg',{}));
+const L=()=>T[cfg.lang],RL=()=>{const v=cfg.vl&&cfg.vl!=='ui'?cfg.vl:cfg.lang;return v==='bn'?'bn-BD':'en-US'};
+const FB=()=>cfg.fb[cfg.lang]||L().fb;
+let state='idle';
+function setState(s){state=s;$('st').textContent=L()[s];$('mic').classList.toggle('on',s==='listening')}
+function applyLang(){
+ $('mi').placeholder=L().typeHere;
+ document.documentElement.lang=cfg.lang;
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=L()[e.dataset.k]);
+ setState(state);renderTasks();renderSaved();
+ if(!chat.length||$('art').dataset.init!=='0'){$('art').textContent=L().hello;$('art').dataset.init='1'}
+}
 
-/* network */
-function initPeer(){
-  peer=new Peer('mmr'+me.id,{config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]}});
-  peer.on('open',()=>{$('st').textContent='🟢 অনলাইন'});
-  peer.on('disconnected',()=>{$('st').textContent='🔴 সংযোগ নেই';setTimeout(()=>peer.reconnect(),2000)});
-  peer.on('connection',setup);
-  peer.on('call',incoming);
-  peer.on('error',e=>{if(e.type==='unavailable-id'){me.id=gen();SV('mm_me',me);renderHome();initPeer()}else if(e.type==='peer-unavailable')toast('বন্ধু এখন অনলাইনে নেই');else if(e.type==='network'||e.type==='server-error'||e.type==='socket-error')$('st').textContent='🔴 ইন্টারনেট চেক করুন'})}
-function setup(c){
-  c.on('open',()=>{conns[c.peer]=c;c.send({t:'hi',name:me.name});resend(rid(c.peer))});
-  c.on('data',d=>onData(rid(c.peer),d));
-  c.on('close',()=>{if(conns[c.peer]===c)delete conns[c.peer]})}
-function getConn(id){return new Promise((ok,no)=>{const e=conns['mmr'+id];if(e&&e.open)return ok(e);const c=peer.connect('mmr'+id,{reliable:true});setup(c);c.on('open',()=>ok(c));setTimeout(()=>no(),6000)})}
-function onData(id,d){
-  if(d.t==='hi'){ensure(id,d.name);renderHome();if(openId==id)$('cn').textContent=nameOf(id)}
-  else if(d.t==='msg'){ensure(id,d.name);if(!(hist[id]||[]).some(x=>x.i==d.i)){addMsg(id,{i:d.i,m:0,x:d.x,ts:d.ts});if(openId!=id){unread[id]=(unread[id]||0)+1;renderHome()}beep(800)}
-    const c=conns['mmr'+id];c&&c.send({t:'ack',i:d.i})}
-  else if(d.t==='ack'){const m=(hist[id]||[]).find(x=>x.i==d.i);if(m){m.s=2;SV('mm_h',hist);if(openId==id)renderMsgs()}}}
-function push(id,o){return getConn(id).then(c=>{c.send({t:'msg',i:o.i,x:o.x,ts:o.ts,name:me.name});if(o.s<1)o.s=1;SV('mm_h',hist);if(openId==id)renderMsgs()})}
-function resend(id){(hist[id]||[]).filter(m=>m.m&&m.s<=0).forEach(m=>push(id,m).catch(()=>{}))}
-function send(){const x=$('inp').value.trim();if(!x||!openId)return;$('inp').value='';const id=openId,o={i:Date.now()+''+(Math.random()*999|0),m:1,x,ts:Date.now(),s:0};addMsg(id,o);
-  push(id,o).catch(()=>{o.s=-1;SV('mm_h',hist);if(openId==id)renderMsgs();toast('বন্ধু অনলাইনে নেই — অনলাইনে এলে পৌঁছাবে')})}
+/* ===== গোলক / Orb ===== */
+const cv=$('orb'),x=cv.getContext('2d'),N=650,P=[];
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;P.push([Math.cos(a)*r,y,Math.sin(a)*r,Math.random()<.08])}
+let t=0;
+function rot(p,ax,ay){let[a,b,c]=p;let co=Math.cos(ay),si=Math.sin(ay);[a,c]=[a*co+c*si,-a*si+c*co];co=Math.cos(ax);si=Math.sin(ax);[b,c]=[b*co-c*si,b*si+c*co];return[a,b,c]}
+function draw(){
+ t+=.008;const W=500,cx=W/2,amp=state==='speaking'?1+.07*Math.sin(t*40):state==='listening'?1+.04*Math.sin(t*20):1;
+ x.clearRect(0,0,W,W);
+ x.strokeStyle='#19e6d055';x.lineWidth=3;x.beginPath();x.arc(cx,cx,205,0,7);x.stroke();
+ for(const p of P){const q=rot(p,.4,t),R=130*amp,sc=1+q[2]*.25;
+  x.fillStyle=p[3]?'#ffd24a':(q[2]>0?'#19ffe0':'#0b8f86');x.globalAlpha=.35+.65*(q[2]+1)/2;
+  x.beginPath();x.arc(cx+q[0]*R*sc*1.1,cx+q[1]*R*sc*1.1,1.3+q[2]*.7+(p[3]?.8:0),0,7);x.fill()}
+ x.globalAlpha=1;
+ [[1.2,'#d9b43a',0],[1.9,'#19e6d0',1.5]].forEach(([tilt,col,off])=>{x.strokeStyle=col;x.lineWidth=2;x.beginPath();
+  for(let i=0;i<=80;i++){const a=i/80*6.2832,q=rot([Math.cos(a)*1.45,Math.sin(a)*1.45,0],tilt+off*.2,t*(off?-1.3:1.1)+off);
+   i?x.lineTo(cx+q[0]*125,cx+q[1]*125):x.moveTo(cx+q[0]*125,cx+q[1]*125)}x.stroke()});
+ requestAnimationFrame(draw)}
+draw();
 
-/* calls */
-async function media(video){if(!navigator.mediaDevices){toast('ক্যামেরার জন্য HTTPS লিংক লাগবে (নিচের ধাপ দেখুন)');throw 0}
-  return navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:'user'}:false})}
-async function startCall(video){const id=openId;if(!id)return;try{stream=await media(video)}catch(e){toast('মাইক/ক্যামেরার অনুমতি দিন');return}
-  call=peer.call('mmr'+id,stream,{metadata:{video,name:me.name}});showCall(nameOf(id)+' — কল হচ্ছে…',video);wireCall(call)}
-function wireCall(c){c.on('stream',s=>{$('rv').srcObject=s;$('cinfo').textContent=nameOf(rid(c.peer))});c.on('close',endCall);c.on('error',endCall)}
-function showCall(t,video){$('lv').srcObject=stream;$('lv').style.display=video?'block':'none';$('cam').style.display=video?'':'none';$('cinfo').textContent=t;$('call').classList.remove('hide')}
-function incoming(c){if(call){c.close();return}pend=c;const n=(c.metadata&&c.metadata.name)||'বন্ধু';$('rn').textContent=n+(c.metadata&&c.metadata.video?' ভিডিও কল করছে':' কল করছে');$('ring').classList.remove('hide');clearInterval(ringT);ringT=setInterval(()=>beep(620,.25),900)}
-$('acc').onclick=async()=>{clearInterval(ringT);$('ring').classList.add('hide');const c=pend,v=c.metadata&&c.metadata.video;try{stream=await media(v)}catch(e){c.close();toast('মাইক/ক্যামেরার অনুমতি দিন');return}
-  call=c;c.answer(stream);showCall('সংযোগ হচ্ছে…',v);wireCall(c)};
-$('dec').onclick=()=>{clearInterval(ringT);$('ring').classList.add('hide');pend&&pend.close()};
-function endCall(){clearInterval(ringT);if(call){try{call.close()}catch(e){}call=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('rv').srcObject=null;$('call').classList.add('hide');$('ring').classList.add('hide')}
-$('end').onclick=endCall;
-$('mic').onclick=e=>{const t=stream&&stream.getAudioTracks()[0];if(t){t.enabled=!t.enabled;e.target.classList.toggle('off',!t.enabled)}};
-$('cam').onclick=e=>{const t=stream&&stream.getVideoTracks()[0];if(t){t.enabled=!t.enabled;e.target.classList.toggle('off',!t.enabled)}};
+/* ===== প্রশ্ন–উত্তর মিল / Matching + IndexedDB ===== */
+const norm=s=>s.normalize('NFC').toLowerCase().replace(/[\u200c\u200d]/g,'')
+ .replace(/\u09c7\u09be/g,'\u09cb').replace(/\u09c7\u09d7/g,'\u09cc')
+ .replace(/\u09c0/g,'\u09bf').replace(/\u09c2/g,'\u09c1').replace(/\u09a3/g,'\u09a8').replace(/[\u09b6\u09b7]/g,'\u09b8')
+ .replace(/[\u09a1\u09a2]\u09bc/g,'\u09b0').replace(/\u09af\u09bc/g,'\u09af')
+ .replace(/\u09c3/g,'\u09b0\u09bf').replace(/\u098b/g,'\u09b0\u09bf')
+ .replace(/[^\p{L}\p{M}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+const skel=s=>s.replace(/[\u09be-\u09cc\u09d7\u0985-\u0994]/g,'').replace(/\s+/g,' ').trim();
+function bg(s){const t=s.replace(/ /g,''),m=new Map();for(let i=0;i<t.length-1;i++){const k=t.slice(i,i+2);m.set(k,(m.get(k)||0)+1)}return m}
+function dice(a,b){let n=0,ta=0,tb=0;a.forEach(v=>ta+=v);b.forEach(v=>tb+=v);a.forEach((v,k)=>{if(b.has(k))n+=Math.min(v,b.get(k))});return ta+tb?2*n/(ta+tb):0}
+function score(a,b){const at=a.split(' '),bt=b.split(' ');let i=0;at.forEach(w=>{if(bt.includes(w))i++});return Math.max(2*i/(at.length+bt.length),dice(bg(a),bg(b)))}
 
-/* ui */
-$('fab').onclick=()=>ask('বন্ধুর কোড লিখুন','যেমন: k3m9xa',v=>{v=v.toLowerCase().replace(/\s/g,'');if(v==me.id){toast('এটা আপনার নিজের কোড');return}ensure(v);renderHome();openChat(v)});
-$('back').onclick=()=>{openId=null;$('chat').classList.add('hide');$('home').classList.remove('hide');renderHome()};
-$('snd').onclick=send;$('inp').onkeydown=e=>{if(e.key==='Enter')send()};
-$('vc').onclick=()=>startCall(true);$('ac').onclick=()=>startCall(false);
-function boot(){renderHome();initPeer()}
-if(me)boot();else ask('আপনার নাম কী?','নাম লিখুন',n=>{me={id:gen(),name:n};SV('mm_me',me);boot()});
+const hp=z=>{z='archer'+z;let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<z.length;i++){const c=z.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+ h1=Math.imul(h1^h1>>>16,2246822507)^Math.imul(h2^h2>>>13,3266489909);h2=Math.imul(h2^h2>>>16,2246822507)^Math.imul(h1^h1>>>13,3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+function add2(map,k,m){let z=map.get(k);if(!z){z=new Set();map.set(k,z)}z.add(m)}
+function prep(m){m.uid=++uidc;m.n=m.qs.map(norm);m.n.forEach(n=>{exact.set(n,m);n.split(' ').forEach(w=>add2(inv,w,m));skel(n).split(' ').forEach(w=>{if(w)add2(inv,'s:'+w,m)})})}
+function cands(n,ns){const ls=[];n.split(' ').forEach(w=>{const z=inv.get(w);if(z)ls.push(z)});ns.split(' ').forEach(w=>{const z=w&&inv.get('s:'+w);if(z)ls.push(z)});
+ ls.sort((x,y)=>x.size-y.size);const c=new Set();for(const z of ls){for(const m of z){c.add(m);if(c.size>3000)break}if(c.size>3000)break}return c}
+function pick(list,n,ns){let best=null,bs=0;
+ for(const m of list){if(m.del)continue;for(const zn of m.n){const s1=score(n,zn),s2=ns?score(ns,skel(zn)):0;
+  const sc=Math.max(s1>=.6?s1:0,s2>=.8?s2*.95:0);if(sc>bs){bs=sc;best=m}}}
+ return best}
+function find(q){
+ const n=norm(q);if(!n)return null;
+ const ex=exact.get(n);if(ex&&!ex.del)return ex;
+ const ns=skel(n);let r=pick(cands(n,ns),n,ns);
+ if(!r&&mem.length<=30000)r=pick(mem,n,ns);
+ return r}
+/* সেভ: IndexedDB (লাখ লাখ প্রশ্ন) */
+function idb(){return new Promise(res=>{try{const q=indexedDB.open('archer-ai',2);q.onupgradeneeded=()=>{const d=q.result;['mem','book'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id',autoIncrement:true})})};q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);q.onblocked=()=>res(null)}catch(e){res(null)}})}
+function dbAll(){return new Promise(res=>{try{const q=db.transaction('mem').objectStore('mem').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})}
+const newOut=()=>({dirty:new Set(),del:new Set()});
+function addMem(qs,a,out){
+ const keys=qs.map(norm),touched=new Set();
+ keys.forEach(k=>{const e=exact.get(k);if(e&&!e.del)touched.add(e)});
+ touched.forEach(e=>{e.qs=e.qs.filter(z=>!keys.includes(norm(z)));e.n=e.qs.map(norm);
+  if(!e.qs.length){e.del=true;const i=mem.indexOf(e);if(i>=0)mem.splice(i,1);out.del.add(e);out.dirty.delete(e)}else out.dirty.add(e)});
+ const m={qs,a};prep(m);mem.push(m);out.dirty.add(m)}
+function delMem(uid){const i=mem.findIndex(m=>m.uid===uid);if(i<0)return;const m=mem[i];m.del=true;mem.splice(i,1);
+ m.n.forEach(n=>{if(exact.get(n)===m)exact.delete(n)});const o=newOut();o.del.add(m);return flush(o)}
+function flush(out){return new Promise(res=>{
+ if(!db){S.set('mem',mem.map(m=>({qs:m.qs,a:m.a})));return res()}
+ try{const t=db.transaction('mem','readwrite'),st=t.objectStore('mem');
+  out.del.forEach(e=>{if(e.id!=null)st.delete(e.id)});
+  out.dirty.forEach(e=>{if(e.del)return;const o={qs:e.qs,a:e.a};if(e.id!=null)o.id=e.id;const q=st.put(o);q.onsuccess=()=>{e.id=q.result}});
+  t.oncomplete=()=>res();t.onerror=()=>res();t.onabort=()=>res()}catch(e){res()}})}
+async function clearAll(){mem=[];exact.clear();inv.clear();
+ if(db)await new Promise(r=>{try{const t=db.transaction('mem','readwrite');t.objectStore('mem').clear();t.oncomplete=()=>r();t.onerror=()=>r()}catch(e){r()}});else S.set('mem',[])}
+function memList(f){f=f?norm(f):'';if(!f)return mem.slice(-20).reverse();const o=[];
+ for(let i=mem.length-1;i>=0&&o.length<30;i--){const m=mem[i];if(m.n.some(z=>z.includes(f))||norm(m.a).includes(f))o.push(m)}return o}
+function parseImport(txt){const out=[];txt=txt.trim();
+ if(txt[0]==='['||txt[0]==='{'){try{let j=JSON.parse(txt);if(!Array.isArray(j))j=j.mem||[j];
+  j.forEach(o=>{const qs=o.qs||(o.q?[o.q]:[]);if(qs.length&&o.a)out.push({qs:qs.map(String),a:String(o.a)})});return out}catch(e){}}
+ txt.split(/\r?\n/).forEach(line=>{const i=line.indexOf('=>');if(i<0)return;
+  const qs=line.slice(0,i).split('|').map(z=>z.trim()).filter(Boolean),a=line.slice(i+2).trim();if(qs.length&&a)out.push({qs,a})});return out}
+/* ===== অ্যাপ খোলার কমান্ড / App commands ===== */
+const bd=z=>z.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)),enc=encodeURIComponent;
+const AND=/Android/i.test(navigator.userAgent),MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const U=(u,pkg)=>!AND?u:'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package='+pkg+';S.browser_fallback_url='+enc(u)+';end';
+const V=(sch,rest,pkg,web)=>!AND?web:'intent://'+rest+'#Intent;scheme='+sch+';package='+pkg+';S.browser_fallback_url='+enc(web)+';end';
+const PK=(pkg,web)=>!AND?web:'intent:#Intent;package='+pkg+';S.browser_fallback_url='+enc('https://play.google.com/store/apps/details?id='+pkg)+';end';
+const APPS=[
+{n:'YouTube',al:['youtube','ইউটিউব'],open:()=>U('https://www.youtube.com/','com.google.android.youtube'),ps:q=>U('https://www.youtube.com/results?search_query='+enc(q),'com.google.android.youtube')},
+{n:'Facebook',al:['facebook','ফেসবুক','ফেইসবুক'],open:()=>V('fb','feed','com.facebook.katana','https://www.facebook.com/')},
+{n:'Messenger',al:['messenger','মেসেঞ্জার'],open:()=>U('https://m.me/','com.facebook.orca')},
+{n:'WhatsApp',al:['whatsapp','হোয়াটসঅ্যাপ','হোয়াটস অ্যাপ','হোয়াটসএপ','ওয়াটসঅ্যাপ'],open:()=>V('whatsapp','send','com.whatsapp','https://web.whatsapp.com/')},
+{n:'Telegram',al:['telegram','টেলিগ্রাম'],open:()=>V('tg','resolve','org.telegram.messenger','https://web.telegram.org/')},
+{n:'Instagram',al:['instagram','ইনস্টাগ্রাম','ইন্সটাগ্রাম','ইনস্ট্যাগ্রাম'],open:()=>V('instagram','app','com.instagram.android','https://www.instagram.com/')},
+{n:'TikTok',al:['tiktok','টিকটক'],open:()=>U('https://www.tiktok.com/','com.zhiliaoapp.musically'),ps:q=>'https://www.tiktok.com/search?q='+enc(q)},
+{n:'Gmail',al:['gmail','জিমেইল'],open:()=>U('https://mail.google.com/','com.google.android.gm')},
+{n:'Google Maps',al:['maps','map','ম্যাপ','মানচিত্র'],open:()=>U('https://www.google.com/maps','com.google.android.apps.maps'),ps:q=>U('https://www.google.com/maps/search/?api=1&query='+enc(q),'com.google.android.apps.maps')},
+{n:'Play Store',al:['play store','playstore','প্লে স্টোর','প্লেস্টোর'],open:()=>U('https://play.google.com/store','com.android.vending'),ps:q=>'https://play.google.com/store/search?q='+enc(q)},
+{n:'bKash',al:['bkash','বিকাশ'],open:()=>PK('com.bKash.customerapp','https://www.bkash.com/')},
+{n:'Nagad',al:['nagad','নগদ'],open:()=>PK('com.konasl.nagad','https://nagad.com.bd/')},
+{n:'Rocket',al:['rocket','রকেট'],open:()=>PK('com.dbbl.mbs.apps.main','https://www.dutchbanglabank.com/rocket/rocket.html')},
+{n:'imo',al:['imo','ইমো'],open:()=>PK('com.imo.android.imoim','https://imo.im/')},
+{n:'Google',al:['google','গুগল','chrome','ক্রোম'],open:()=>'https://www.google.com/',ps:q=>'https://www.google.com/search?q='+enc(q)}
+];
+const VB=['খোল','খুল','ওপেন','open','চালা','চালু','লঞ্চ','launch','start','যাও','play'].map(norm),SV=['সার্চ','search','খোঁজ','খুঁজ'].map(norm);
+const STOP=['এ','তে','টা','টি','on','in','to','the','দাও','দিন','করো','কর','করুন','প্লিজ','please','একটু'];
+function cmd(q){
+ const n=bd(norm(q)),ns=n.replace(/ /g,'');
+ const cm=n.match(/(?:call|dial|কল|ফোন)[^\d]*(\d[\d ]{5,})/);
+ if(cm){const num=cm[1].replace(/ /g,'');return MOB?{name:'📞 '+num,url:'tel:'+num}:{name:'📞 '+num,none:1}}
+ const app=APPS.find(a=>a.al.some(x=>ns.includes(norm(x).replace(/ /g,''))));
+ const op=VB.some(v=>n.includes(v)),sr=SV.some(v=>n.includes(v));
+ if(!(op||sr)||(!app&&!sr))return null;
+ const toks=app?app.al.flatMap(x=>norm(x).split(' ')).filter(x=>x.length>1):[];
+ const rest=bd(q.toLowerCase()).replace(/[^\p{L}\p{M}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>{const k=norm(w);
+  return k.length>1&&!VB.some(v=>k.includes(v))&&!SV.some(v=>k.includes(v))&&!STOP.includes(k)&&!toks.some(t=>k.includes(t))&&!/গুগল|google/.test(k)}).join(' ');
+ if(app)return rest&&app.ps?{name:app.n+': '+rest,url:app.ps(rest)}:{name:app.n,url:app.open()};
+ return rest?{name:'Google: '+rest,url:'https://www.google.com/search?q='+enc(rest)}:null}
+function tryOpen(c){try{if(MOB)location.href=c.url;else window.open(c.url,'_blank','noopener')}catch(e){}}
+function showLaunch(c){$('lc').innerHTML='<button class="lbtn" id="lb">▶ '+esc(c.name)+'</button>';$('lb').onclick=()=>tryOpen(c)}
+
+/* ===== গাইড মেনু / Guide menu ===== */
+const MN={
+bn:{t:'গাইড মেনু',sub:'কী করলে কী হবে',sec:[
+['🎤 কথা বলা ও লেখা',[['ওপরের 🎤 চাপুন ও বাংলায় বা ইংরেজিতে বলুন','আর্চার শুনে উত্তর লিখে দেখায় ও পড়ে শোনায়'],['নিচের ঘরে লিখে ➤ চাপুন','লিখিত প্রশ্নের উত্তর লিখে ও ভয়েসে পাওয়া যায়'],['কথোপকথন বাটন চাপুন (ওপরে নয়, গোলকের নিচে)','আপনি বললে আর্চার উত্তর দিয়ে নিজে আবার শুনবে, বারবার বাটন চাপতে হবে না। "বন্ধ করো" বললে বা বাটন আবার চাপলে বন্ধ'],['থামান বাটন','চলতে থাকা ভয়েস বা শোনা বন্ধ হয়']]],
+['🧠 শেখানো (মেমরি)',[['মেমরিতে প্রশ্ন লিখুন, প্রতি লাইনে একটি, নিচে একটি উত্তর','সব প্রশ্নেই ওই একই উত্তর আসবে'],['প্রশ্ন বা উত্তরের পাশে 🎤 চাপুন','মুখে বলে শেখানো যায়'],['প্রশ্নে কার বা বানান ভুল হলে (ই/ঈ, ন/ণ, আ-কার, ঋ-কার ইত্যাদি)','তবুও শেখানো উত্তর খুঁজে দেবে'],['ফাইল থেকে ঢোকান','হাজার হাজার প্রশ্ন একসাথে শেখানো যায়'],['ব্যাকআপ নিন','সব শেখানো ডেটা ফাইলে রেখে অন্য ফোনে নেওয়া যায়'],['পিন দিয়ে লক করুন','অন্য কেউ শেখানো প্রশ্ন মুছতে বা বদলাতে পারবে না'],['খোঁজার ঘরে লিখুন','শেখানো প্রশ্ন বা উত্তর খুঁজে পাওয়া যায়']]],
+['📱 অ্যাপ খোলা',[['"ইউটিউব খোলো" বা "open facebook" বলুন বা লিখুন','ওই অ্যাপ খুলে যাবে (না থাকলে ওয়েবসাইট বা প্লে স্টোর)']]],
+['🔎 সার্চ ও কল',[['"সার্চ করো বাংলাদেশের রাজধানী"','গুগলে খোঁজ খুলবে'],['"ইউটিউবে বাংলা গান চালাও"','ইউটিউবে ওই গান খোঁজা হবে'],['"গুগল ম্যাপে ঢাকা সার্চ করো"','ম্যাপে ওই জায়গা খুলবে'],['"কল করো ০১৭১২৩৪৫৬৭৮"','ডায়ালারে নম্বর বসে যাবে']]],
+['✅ আজকের কাজ',[['কাজের কার্ডে চাপুন, নতুন কাজ লিখুন','কাজের তালিকা হবে, চাপলে সম্পন্ন চিহ্ন পড়বে ও বার ভরবে']]],
+['📖 বই থেকে শেখা',[['ইনপুট বারের 📷 চাপুন ও বইয়ের পাতার ছবি তুলুন','লেখা পড়ে নেবে, আপনি ঠিক করে সেভ করতে পারবেন'],['তারপর ওই বিষয়ে প্রশ্ন করুন (যেমন "what is a stop loss")','বই থেকে সবচেয়ে মিলে যাওয়া অংশ খুঁজে উত্তর দেবে'],['ছবি ছাড়া লেখা পেস্ট করুন','যেকোনো লেখা থেকেও শেখানো যায়']]],
+['⚙️ সোল ও সেটিংস',[['সোল','শেখানো নেই এমন প্রশ্নে কী বলবে নিজে ঠিক করুন'],['সেটিংসে ভাষা বদলান','পুরো অ্যাপের সব লেখা সম্পূর্ণ বাংলা বা সম্পূর্ণ ইংরেজি'],['ভয়েস উত্তর চালু বা বন্ধ','উত্তর পড়ে শোনানো চালু বা বন্ধ']]],
+['ℹ️ জেনে রাখুন',[['শেখানো উত্তরই দেয়','নিজে নিজে নতুন কিছু জানে না, আপনি যা শেখাবেন সেটাই বলবে'],['অ্যাপের ভেতরের কাজ নেই','অ্যাপ খুলতে পারে, কিন্তু ভেতরে মেসেজ লেখা বা ভিডিও বাছাই করতে পারে না'],['ফোনের সেটিংস নেই','ক্যামেরা, ওয়াইফাই, টর্চ চালানো যায় না'],['বই থেকে শেখা','বুঝে নতুন করে লেখে না, বইয়ের মিলে যাওয়া অংশ খুঁজে দেয়। ছবি পড়তে ইন্টারনেট লাগে, বাংলা ছবির পড়া ইংরেজির চেয়ে কম নির্ভুল'],['কম্পিউটার ও ফোন','পিসি বা ল্যাপটপে চলে। কম্পিউটারে অ্যাপের জায়গায় ওয়েবসাইট খোলে, আর ফোন কল শুধু ফোনে চলে'],['ইন্টারনেট','শেখানো প্রশ্ন–উত্তর ইন্টারনেট ছাড়া চলে। ভয়েস শোনা অনেক ফোনে ইন্টারনেট চায়']]]],
+ex:['ইউটিউবে বাংলা গান চালাও','গুগল ম্যাপে ঢাকা সার্চ করো','সার্চ করো আজকের আবহাওয়া'],appsT:'📱 অ্যাপ (চাপলে খুলবে)',exT:'🔎 চেষ্টা করুন',open:' খোলো'},
+en:{t:'Guide Menu',sub:'What you do and what happens',sec:[
+['🎤 Talk and type',[['Tap 🎤 at the top and speak in Bengali or English','Archer listens, shows the answer and reads it aloud'],['Type in the box below and tap ➤','You get the answer in text and voice'],['Tap the CONVERSATION button (under the orb)','You speak, Archer answers and listens again by itself, no button taps needed. Say "stop" or tap again to end'],['Stop button','Stops the current voice or listening']]],
+['🧠 Teaching (Memory)',[['In Memory, write questions one per line and one answer below','Every one of those questions gets the same answer'],['Tap 🎤 beside a question or answer','Teach by speaking'],['Spelling or vowel-sign mistakes','The taught answer is still found'],['Import from file','Teach thousands of questions at once'],['Backup (export)','Save all taught data to a file and move it to another phone'],['Lock with PIN','Nobody else can delete or change the taught questions'],['Type in the search box','Find taught questions or answers']]],
+['📱 Opening apps',[['Say or type "open youtube" or "open facebook"','That app opens (or its website or Play Store page if not installed)']]],
+['🔎 Search and call',[['"search capital of Bangladesh"','Opens a Google search'],['"play despacito on youtube"','Searches that song on YouTube'],['"search dhaka on google maps"','Opens that place in Maps'],['"call 01712345678"','Puts the number in the dialer']]],
+['✅ Today tasks',[['Tap the tasks card and add a task','Makes a task list, tap to mark done and the bar fills']]],
+['📖 Learn from a book',[['Tap 📷 in the input bar and photograph a book page','It reads the text and you can fix it and save'],['Then ask about that topic (e.g. "what is a stop loss")','It finds the best matching part of the book and answers'],['Paste text without a photo','You can teach from any text too']]],
+['⚙️ Soul and Settings',[['Soul','Choose what it says when it has not been taught an answer'],['Change language in Settings','The whole app switches to full Bengali or full English'],['Voice replies on or off','Turns reading answers aloud on or off']]],
+['ℹ️ Good to know',[['It gives taught answers','It does not know new things on its own, it says what you teach it'],['No in-app actions','It can open an app, but cannot write messages or pick videos inside it'],['No phone settings','It cannot turn on camera, wifi or torch'],['Learning from a book','It does not rewrite or understand, it finds the matching part of the book. Reading photos needs internet, and Bengali photo reading is less accurate than English'],['Computer and phone','Works on a PC, laptop or phone. On a computer apps open as websites, and phone calls only work on a phone'],['Internet','Taught questions and answers work offline. Voice listening needs internet on many phones']]]],
+ex:['play despacito on youtube','search dhaka on google maps','search weather today'],appsT:'📱 Apps (tap to open)',exT:'🔎 Try these',open:''}};
+function menuPanel(){
+ const m=MN[cfg.lang],bn=cfg.lang==='bn';
+ let h='<h3>☰ '+m.t+'</h3><p class="dim">'+m.sub+'</p>';
+ m.sec.forEach((sc,i)=>{h+='<div class="mh">'+sc[0]+'</div>'+sc[1].map(x=>'<div class="mr"><b>'+esc(x[0])+'</b><br><i>→ '+esc(x[1])+'</i></div>').join('');
+  if(i===2){h+='<div>'+APPS.map(a=>{const al=bn?(a.al.find(z=>/[\u0980-\u09FF]/.test(z))||a.al[0]):a.al[0],t=bn?al+m.open:'open '+a.n;return '<span class="chip" data-c="'+esc(t)+'">▶ '+esc(a.n)+'</span>'}).join('')+'</div>'}
+  if(i===3){h+='<div>'+m.ex.map(t=>'<span class="chip" data-c="'+esc(t)+'">▶ '+esc(t)+'</span>').join('')+'</div>'}});
+ open(h);
+ document.querySelectorAll('#panel .chip').forEach(c=>c.onclick=()=>{$('sheet').classList.remove('show');ask(c.dataset.c)})}
+$('mn').onclick=()=>{unlocked=false;menuPanel()};
+
+/* ===== বই থেকে শেখা / Learn from book ===== */
+const STW=new Set(('the a an is are was were of to in and or for on what how why when which who do does did it this that with as by be at from you i me my can could would should tell explain about there their they them his her its into than then so if not no yes your we our will shall may might have has had been being also very just more most some any all each other such only own same too কি কী কে কেন কিভাবে কীভাবে কোন এই এটা এটি ওই আর ও এবং হয় হয  আছে না বল বলো কর করো করে থেকে জন্য তে এ কত কোথায় কখন').split(/\s+/).filter(Boolean).map(norm));
+const stem=w=>{if(!/^[a-z]{5,}$/.test(w))return w;const x=w.replace(/(ing|ed|ly|es|s)$/,'');return x.length>=3?x:w};
+const btok=z=>norm(z).split(' ').filter(w=>w.length>1&&!STW.has(w)).map(stem);
+function prepB(p){p.tok=btok(p.t);p.tf=new Map();p.tok.forEach(w=>p.tf.set(w,(p.tf.get(w)||0)+1));
+ p.tf.forEach((c,w)=>{let a=binv.get(w);if(!a){a=[];binv.set(w,a)}a.push(p)})}
+function rebuildB(){binv.clear();BKP.forEach(prepB)}
+function chunk(t){const out=[];t.replace(/-\n(?=\p{L})/gu,'').split(/\n\s*\n/).forEach(par=>{par=par.replace(/\s*\n\s*/g,' ').replace(/\s+/g,' ').trim();if(par.length<25)return;
+ if(par.length<=600){out.push(par);return}
+ let cur='';par.split(/(?<=[.!?।])\s+/).forEach(z=>{if((cur+' '+z).length>450&&cur){out.push(cur.trim());cur=z}else cur+=' '+z});if(cur.trim().length>=25)out.push(cur.trim())});return out}
+function bookAnswer(q){
+ const qt=[...new Set(btok(q))];if(!qt.length)return null;
+ const sc=new Map(),mc=new Map();
+ qt.forEach(w=>{const a=binv.get(w);if(!a)return;const idf=Math.log(1+BKP.length/a.length);
+  a.forEach(p=>{sc.set(p,(sc.get(p)||0)+idf*(1+Math.log(p.tf.get(w))));mc.set(p,(mc.get(p)||0)+1)})});
+ let best=null,bs=0;sc.forEach((v,p)=>{if(mc.get(p)>=Math.max(1,Math.ceil(qt.length/2))&&v>bs){bs=v;best=p}});
+ if(!best)return null;
+ const ss=best.t.split(/(?<=[.!?।])\s+/);let bi=0,bv=-1;
+ ss.forEach((z,i)=>{const tk=new Set(btok(z));let v=0;qt.forEach(w=>{if(tk.has(w))v++});if(v>bv){bv=v;bi=i}});
+ let a=ss[bi];if(ss[bi+1]&&a.length<200)a+=' '+ss[bi+1];if(a.length>450)a=a.slice(0,450)+'…';
+ return a+' — '+best.b}
+function dbAllS(st){return new Promise(res=>{try{const q=db.transaction(st).objectStore(st).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})}
+function saveBookFallback(){S.set('book',BKP.map(p=>({b:p.b,t:p.t})))}
+async function bookAdd(name,ps){const recs=ps.map(t=>({b:name,t}));recs.forEach(p=>{prepB(p);BKP.push(p)});
+ if(!db){saveBookFallback();return}
+ await new Promise(res=>{try{const t=db.transaction('book','readwrite'),st=t.objectStore('book');
+  recs.forEach(p=>{const q=st.put({b:p.b,t:p.t});q.onsuccess=()=>{p.id=q.result}});t.oncomplete=()=>res();t.onerror=()=>res();t.onabort=()=>res()}catch(e){res()}})}
+async function bookDel(name){const gone=BKP.filter(p=>p.b===name);BKP=BKP.filter(p=>p.b!==name);rebuildB();
+ if(!db){saveBookFallback();return}
+ await new Promise(res=>{try{const t=db.transaction('book','readwrite'),st=t.objectStore('book');gone.forEach(p=>{if(p.id!=null)st.delete(p.id)});t.oncomplete=()=>res();t.onerror=()=>res();t.onabort=()=>res()}catch(e){res()}})}
+function loadTess(){return new Promise((res,rej)=>{if(window.Tesseract)return res();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=res;sc.onerror=()=>rej(new Error('load'));document.head.appendChild(sc)})}
+async function shrink(f){try{const bm=await createImageBitmap(f),k=Math.min(1,2000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+ c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const g=c.getContext('2d');g.filter='grayscale(1) contrast(1.3)';g.drawImage(bm,0,0,c.width,c.height);return c}catch(e){return f}}
+async function ocr(imgs,lang,prog){await loadTess();
+ const w=await Tesseract.createWorker(lang,1,{logger:m=>{if(m.status)prog(L().bkRead+'… '+Math.round((m.progress||0)*100)+'%')}});
+ let out='';for(let i=0;i<imgs.length;i++){prog(L().bkRead+' '+(i+1)+'/'+imgs.length);const r=await w.recognize(imgs[i]);out+=r.data.text+'\n\n'}
+ await w.terminate();return out}
+function bookPanel(){const l=L(),ed=!cfg.pin||unlocked;
+ const books=[...BKP.reduce((m,p)=>m.set(p.b,(m.get(p.b)||0)+1),new Map())];
+ open('<h3>📖 '+l.bkT+'</h3><p>'+l.bkD+'</p><input id="bkn" placeholder="'+l.bkName+'">'+
+  '<select id="bkl"><option value="eng">English</option><option value="ben">বাংলা</option><option value="eng+ben">English + বাংলা</option></select>'+
+  '<label class="s" style="display:block;text-align:center;cursor:pointer">'+l.bkPhoto+'<input id="bkf" type="file" accept="image/*" multiple style="display:none"></label>'+
+  '<p id="bkp" class="dim">'+l.bkNet+'</p><textarea id="bkt" placeholder="'+l.bkText+'" style="min-height:150px"></textarea>'+
+  '<button class="s" id="bks">'+l.bkSave+'</button><p id="bkm" class="dim"></p><div class="mh">'+l.bkList+'</div>'+
+  (books.length?books.map(b=>'<div class="qa" style="padding-right:'+(ed?'34px':'10px')+'"><b>'+esc(b[0])+'</b> — '+b[1]+' '+l.bkParts+(ed?'<u data-b="'+esc(b[0])+'">✕</u>':'')+'</div>').join(''):'<p class="dim">'+l.bkNone+'</p>')+
+  (books.length&&!ed?'<p>'+l.locked+'</p><input id="bkpn" type="password" inputmode="numeric" placeholder="'+l.pinPh+'"><button class="s" id="bkun">'+l.unlock+'</button>':''));
+ $('bkf').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;const pr=t=>{$('bkp').textContent=t};
+  try{const imgs=[];for(const f of fs)imgs.push(await shrink(f));const out=await ocr(imgs,$('bkl').value,pr);
+   $('bkt').value=($('bkt').value?$('bkt').value+'\n\n':'')+out.trim();pr('✓')}catch(err){pr(l.bkErr)}};
+ $('bks').onclick=async()=>{const ps=chunk($('bkt').value);if(!ps.length){$('bkm').textContent=l.bkEmpty;return}
+  const name=$('bkn').value.trim()||'Book';await bookAdd(name,ps);bookPanel();$('bkm').textContent=ps.length+l.bkSaved};
+ document.querySelectorAll('[data-b]').forEach(u=>u.onclick=async()=>{await bookDel(u.dataset.b);bookPanel()});
+ if($('bkun'))$('bkun').onclick=()=>{if(hp($('bkpn').value.trim())===cfg.pin){unlocked=true;bookPanel()}else $('bkm').textContent=l.wrong}}
+$('bk').onclick=()=>bookPanel();
+
+async function loadMem(){
+ db=await idb();let all=db?await dbAll():[];
+ if(!db){all=S.get('mem',[])}
+ else if(!all.length&&!S.get('migrated',0)){all=S.get('mem',[]).map(m=>m.qs?m:{qs:[m.q],a:m.a}).filter(m=>m&&m.qs&&m.qs[0]);
+  if(all.length){const o=newOut();all.forEach(m=>o.dirty.add(m));await flush(o)}S.set('migrated',1)}
+ mem=all.filter(m=>m&&m.qs&&m.qs.length);mem.forEach(prep);renderSaved();
+ BKP=(db?await dbAllS('book'):S.get('book',[])).filter(p=>p&&p.t);rebuildB();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
+
+/* ===== ভয়েস / Voice ===== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recBtn=null;
+function listen(live,final,btn){
+ if(rec){try{rec.stop()}catch(e){}return}
+ if(!SR){reply(L().noMic);return}
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ rec=new SR();rec.lang=RL();rec.interimResults=true;let fin='',cur='';recBtn=btn;
+ rec.onstart=()=>{setState('listening');if(btn)btn.classList.add('on')};
+ rec.onresult=e=>{cur='';for(const r of e.results){cur+=r[0].transcript;if(r.isFinal)fin=cur}live(cur)};
+ rec.onend=()=>{rec=null;if(recBtn)recBtn.classList.remove('on');setState('idle');const v=(fin||cur).trim();if(v)final(v)};
+ rec.onerror=()=>{};rec.start()}
+let vmOn=false,vmEmpty=0,vmT=null;
+const VEND=['stop','stop it','stop listening','bye','goodbye','বন্ধ করো','বন্ধ কর','থামো','থামাও','বিদায়','কথা বন্ধ করো'].map(norm);
+function setVM(on){vmOn=on;vmEmpty=0;clearTimeout(vmT);$('vm').classList.toggle('on',on);
+ if(!on){if(rec){try{rec.abort()}catch(e){}rec=null}if(window.speechSynthesis)speechSynthesis.cancel();setState('idle')}}
+function vmNext(){if(vmOn){clearTimeout(vmT);vmT=setTimeout(vmListen,350)}}
+function vmListen(){
+ if(!vmOn||rec)return;
+ if(!SR){setVM(false);reply(L().noMic);return}
+ if(window.speechSynthesis&&speechSynthesis.speaking){vmT=setTimeout(vmListen,300);return}
+ const r=new SR();rec=r;r.lang=RL();r.interimResults=true;r.continuous=false;let fin='',cur='';
+ r.onstart=()=>setState('listening');
+ r.onresult=e=>{cur='';for(const z of e.results){cur+=z[0].transcript;if(z.isFinal)fin=cur}$('yot').textContent=cur};
+ r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){setVM(false);reply(L().vmDenied)}};
+ r.onend=()=>{if(rec===r)rec=null;if(!vmOn)return;setState('idle');const v=(fin||cur).trim();
+  if(v){vmEmpty=0;if(VEND.includes(norm(v))){setVM(false);reply(L().vmBye);return}ask(v)}
+  else if(++vmEmpty>=4){setVM(false);reply(L().vmEnd)}else vmT=setTimeout(vmListen,300)};
+ try{r.start()}catch(e){rec=null;vmT=setTimeout(vmListen,600)}}
+$('vm').onclick=()=>{if(vmOn){setVM(false);return}
+ if(!SR){reply(L().noMic);return}
+ if(rec){try{rec.abort()}catch(e){}rec=null}setVM(true);reply(L().vmHi)};
+function reply(txt){
+ $('art').textContent=txt;$('art').dataset.init='0';chat.push({r:'a',t:txt});S.set('chat',chat.slice(-60));
+ if((cfg.speak||vmOn)&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=/[\u0980-\u09FF]/.test(txt)?'bn-BD':'en-US';let st=false;
+  u.onstart=()=>{st=true;setState('speaking')};u.onend=()=>{setState('idle');vmNext()};u.onerror=()=>{setState('idle');vmNext()};speechSynthesis.speak(u);
+  if(vmOn)setTimeout(()=>{if(!st&&vmOn){speechSynthesis.cancel();vmNext()}},3000)}else{setState('idle');vmNext()}}
+function ask(q){$('yot').textContent=q;chat.push({r:'u',t:q});
+ const ex=exact.get(norm(q));if(ex&&!ex.del){$('lc').innerHTML='';reply(ex.a);return}
+ const c=cmd(q);if(c&&c.none){reply(L().noCall);return}
+ if(c){setVM(false);reply(L().opening+' '+c.name);showLaunch(c);setTimeout(()=>tryOpen(c),500);return}
+ $('lc').innerHTML='';const m=find(q);if(m){reply(m.a);return}
+ const ba=BKP.length?bookAnswer(q):null;reply(ba||FB())}
+$('mic').onclick=()=>{if(vmOn)setVM(false);listen(v=>$('yot').textContent=v,ask,null)};
+$('stop').onclick=()=>{setVM(false);if(rec){try{rec.abort()}catch(e){}rec=null}if(window.speechSynthesis)speechSynthesis.cancel();setState('idle')};
+
+/* ===== কাজ ও তালিকা / Tasks & list ===== */
+function renderTasks(){const left=tasks.filter(a=>!a.d).length;$('tl').textContent=tasks.length?left+' '+L().left:'';
+ $('pb').style.width=(tasks.length?(tasks.length-left)/tasks.length*100:0)+'%';
+ $('tlist').innerHTML=tasks.length?tasks.slice(0,3).map(a=>'<div class="i '+(a.d?'d':'')+'">• '+esc(a.t)+'</div>').join(''):'<div class="dim">'+L().noTasks+'</div>'}
+function renderSaved(){$('hl').innerHTML=mem.length?mem.slice(-4).reverse().map(m=>'<div>'+esc(m.qs[0])+'</div>').join(''):'<div class="dim" style="border:0">'+L().noSaved+'</div>'}
+
+/* ===== প্যানেল / Panels ===== */
+function open(h){$('panel').innerHTML=h;$('sheet').classList.add('show')}
+$('sheet').onclick=e=>{if(e.target.id==='sheet'){$('sheet').classList.remove('show');unlocked=false}};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>panel(b.dataset.p));
+$('tk').onclick=()=>panel('tasks');
+function bindMic(btnId,inputId){const b=$(btnId),i=$(inputId);b.onclick=()=>listen(v=>i.value=v,v=>i.value=v,b)}
+function panel(n){const l=L();if(n!=='memory'&&n!=='book')unlocked=false;
+ if(n==='memory'){
+  const ed=!cfg.pin||unlocked,pinIn='<input id="pn" type="password" inputmode="numeric" placeholder="'+l.pinPh+'">';
+  const lockUI=!cfg.pin?'<p class="dim">'+l.lockhint+'</p>'+pinIn+'<button class="s" id="pset">'+l.setpin+'</button>'
+   :!unlocked?'<p>'+l.locked+'</p>'+pinIn+'<button class="s" id="pun">'+l.unlock+'</button>':'<p class="dim">'+l.opened+'</p>';
+  const form=ed?('<p>'+l.teach+'</p><p class="dim">'+l.hint+'</p>'+
+   '<div class="f"><textarea id="mq" placeholder="'+l.q+'"></textarea><button id="mqb">🎤</button></div>'+
+   '<div class="f"><input id="ma" placeholder="'+l.a+'"><button id="mab">🎤</button></div>'+
+   '<button class="s" id="msv">'+l.save+'</button>'):'';
+  const tools='<button class="s" id="mex">'+l.exp+'</button>'+(ed?'<button class="s" id="mim">'+l.imp+'</button>'+
+   '<input type="file" id="mf" accept=".json,.txt,text/plain,application/json" style="display:none"><p class="dim">'+l.fmt+'</p>'+
+   (mem.length?'<button class="s" id="mcl" style="background:#ff3b6b;color:#fff">'+l.clear+'</button>':''):'');
+  const bottom=ed?(cfg.pin?'<button class="s" id="prm" style="background:#555;color:#fff">'+l.rmpin+'</button>':lockUI):'';
+  open('<h3>'+l.mem+'</h3>'+(ed?'':lockUI)+form+'<p id="mmsg" class="dim"></p><p>'+l.total+': <b>'+mem.length+'</b></p><input id="msr" placeholder="'+l.search+'"><div id="mlist"></div>'+tools+bottom);
+  const rl=()=>{$('mlist').innerHTML=memList($('msr').value).map(m=>'<div class="qa" style="padding-right:'+(ed?'34px':'10px')+'"><b>'+l.q+' ('+m.qs.length+'):</b><br>'+m.qs.slice(0,6).map(q=>'• '+esc(q)).join('<br>')+(m.qs.length>6?'<br>…':'')+'<br><b>'+l.a+':</b> '+esc(m.a)+(ed?'<u data-d="'+m.uid+'">✕</u>':'')+'</div>').join('');
+   document.querySelectorAll('[data-d]').forEach(u=>u.onclick=async()=>{await delMem(+u.dataset.d);renderSaved();panel('memory')})};
+  rl();$('msr').oninput=rl;
+  const msg=t=>{$('mmsg').textContent=t};
+  if($('pset'))$('pset').onclick=()=>{const v=$('pn').value.trim();if(v.length<4){msg(l.pinShort);return}cfg.pin=hp(v);S.set('cfg',cfg);unlocked=true;panel('memory');$('mmsg').textContent=l.pinSet};
+  if($('pun'))$('pun').onclick=()=>{if(hp($('pn').value.trim())===cfg.pin){unlocked=true;panel('memory')}else msg(l.wrong)};
+  if($('prm'))$('prm').onclick=()=>{cfg.pin='';S.set('cfg',cfg);unlocked=false;panel('memory')};
+  if($('msv')){
+   bindMic('mab','ma');
+   {const b=$('mqb'),i=$('mq');b.onclick=()=>listen(()=>{},v=>{i.value+=(i.value&&!i.value.endsWith('\n')?'\n':'')+v},b)}
+   $('msv').onclick=async()=>{const qs=[...new Set($('mq').value.split('\n').map(z=>z.trim()).filter(Boolean))],a=$('ma').value.trim();
+    if(!qs.length||!a){msg(l.empty);return}
+    const o=newOut();addMem(qs,a,o);await flush(o);renderSaved();panel('memory');$('mmsg').textContent=l.done};
+   $('mim').onclick=()=>$('mf').click();
+   $('mf').onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();
+    fr.onload=async()=>{const list=parseImport(String(fr.result)),o=newOut();list.forEach(x=>addMem(x.qs,x.a,o));await flush(o);renderSaved();panel('memory');$('mmsg').textContent=list.length+l.imported};fr.readAsText(f)};
+   if($('mcl'))$('mcl').onclick=async function(){if(!this.dataset.s){this.dataset.s=1;this.textContent=l.sure;return}await clearAll();renderSaved();panel('memory')};
+  }
+  $('mex').onclick=async()=>{const d=new Date(),nm='archer-memory-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'.json',
+   data=JSON.stringify(mem.map(m=>({qs:m.qs,a:m.a}))),bl=new Blob([data],{type:'application/json'});
+   try{const f=new File([bl],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nm});return}}catch(e){if(e&&e.name==='AbortError')return}
+   const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+ }
+ if(n==='chat'){
+  open('<h3>'+l.chat+'</h3>'+chat.map(m=>'<div class="m '+m.r+'">'+esc(m.t)+'</div>').join('')+
+   '<div class="f"><input id="ci" placeholder="'+l.typeHere+'"><button id="cmb">🎤</button></div><button class="s" id="cb">'+l.send+'</button>');
+  bindMic('cmb','ci');
+  const go=()=>{const v=$('ci').value.trim();if(v){ask(v);panel('chat')}};$('cb').onclick=go;$('ci').onkeydown=e=>{if(e.key==='Enter')go()}}
+ if(n==='soul'){
+  open('<h3>'+l.soul+'</h3><p>'+l.soulD+'</p><input id="si" value="'+esc(FB())+'"><button class="s" id="sb">'+l.save+'</button>');
+  $('sb').onclick=()=>{cfg.fb[cfg.lang]=$('si').value.trim()||l.fb;S.set('cfg',cfg);$('sheet').classList.remove('show')}}
+ if(n==='settings'){
+  open('<h3>'+l.set+'</h3><p>'+l.lang+'</p><select id="sl"><option value="bn">বাংলা</option><option value="en">English</option></select>'+
+   '<p>'+l.vlang+'</p><select id="sv2"><option value="ui">'+l.vui+'</option><option value="bn">বাংলা</option><option value="en">English</option></select><p>'+l.voiceOut+'</p><select id="ss"><option value="1">'+l.on+'</option><option value="0">'+l.off+'</option></select><button class="s" id="sv">'+l.save+'</button>');
+  $('sl').value=cfg.lang;$('sv2').value=cfg.vl||'ui';$('ss').value=cfg.speak?'1':'0';
+  $('sv').onclick=()=>{cfg.lang=$('sl').value;cfg.vl=$('sv2').value;cfg.speak=$('ss').value==='1';S.set('cfg',cfg);$('art').dataset.init='';applyLang();$('yot').textContent='…';$('sheet').classList.remove('show')}}
+ if(n==='tasks'){
+  open('<h3>'+l.tasks+'</h3>'+(tasks.length?tasks.map((a,i)=>'<p data-i="'+i+'" style="cursor:pointer" class="'+(a.d?'d':'')+'">'+(a.d?'✔ ':'○ ')+esc(a.t)+'</p>').join(''):'<p class="dim">'+l.noTasks+'</p>')+
+   '<input id="ti" placeholder="'+l.newTask+'"><button class="s" id="tb">'+l.add+'</button>');
+  document.querySelectorAll('#panel p[data-i]').forEach(p=>p.onclick=()=>{tasks[p.dataset.i].d^=1;S.set('tasks',tasks);renderTasks();panel('tasks')});
+  $('tb').onclick=()=>{const v=$('ti').value.trim();if(v){tasks.push({t:v,d:0});S.set('tasks',tasks);renderTasks();panel('tasks')}}}
+}
+function sendMain(){const v=$('mi').value.trim();if(!v)return;$('mi').value='';ask(v);$('mi').focus()}
+$('ms').onclick=sendMain;$('mi').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sendMain()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('show')){$('sheet').classList.remove('show');unlocked=false}});
+if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)$('mi').focus();
+applyLang();loadMem();
 </script>
 </body>
 </html>
