@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,7 +116,7 @@ nav button,nav a{font-size:12px;color:var(--main)}nav svg{width:28px;height:28px
 <main>
 <section id="admin">
     <div class="acct"><p id="who">Sign in with your Gmail to publish changes.</p><button id="google">Sign in with Google</button></div>
-<div class="box"><h2>💬 Messages</h2><div id="inbox"></div></div>
+<button id="openInbox">💬 Messages <b id="total"></b></button>
 <div class="box">
 <h2 id="formTitle">Add a cake</h2>
     <div class="up"><label><i class="fa-regular fa-image"></i><input type="file" id="photo" accept="image/*"></label><div><b>🔗 Cake Photo</b><br>Upload a clear photo of the cake</div></div>
@@ -140,6 +139,27 @@ nav button,nav a{font-size:12px;color:var(--main)}nav svg{width:28px;height:28px
   </section>
 </main>
 <div id="toast" class="hide"></div>
+<div id="wl" class="hide">
+<div class="wh"><button id="wBack" aria-label="Back">←</button><b>Chats</b></div>
+<input id="wSearch" type="search" placeholder="Search name or Gmail">
+<div id="inbox"></div>
+</div>
+<style>
+#openInbox{width:100%;padding:16px;border-radius:16px;font-size:18px;margin-bottom:10px}
+#total:not(:empty){background:#25d366;border-radius:99px;padding:1px 9px;margin-left:6px}
+#wl{position:fixed;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column}#wl.hide{display:none}
+.wh{display:flex;gap:12px;align-items:center;padding:10px;background:var(--main);color:#fff;font-size:20px}
+#wSearch{margin:8px 10px;width:auto;border-radius:99px}#inbox{flex:1;overflow:auto}
+#inbox>p{text-align:center;padding:30px;color:var(--soft)}
+#inbox .chat{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;color:var(--ink);border-radius:0;border-bottom:1px solid var(--line);padding:10px 12px}
+.av{width:48px;height:48px;flex:none;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-size:20px;object-fit:cover}
+.mid{flex:1;min-width:0}.mid span,.mid small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mid small{font-weight:400}.mid .msg{font-size:14px}
+.side{flex:none;text-align:right;font-size:11px;font-weight:400;color:var(--soft)}
+.side i{display:inline-block;margin-top:4px;min-width:20px;border-radius:99px;background:#25d366;color:#fff;font-style:normal;padding:1px 6px}
+.chat.new .msg,.chat.new .side{font-weight:700;color:#128c3e}
+#toast{z-index:70}
+</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -226,26 +246,41 @@ async function cloud(job,done,after){
 <style>#chat{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}#chat.hide,#callBar.hide,#cAccept.hide{display:none}
 .ch,.ci{display:flex;gap:8px;align-items:center;padding:10px;background:#fff}.ch b{flex:1}#msgs{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
 .m{max-width:80%;padding:9px 12px;border-radius:14px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}.m.me{align-self:flex-end;background:var(--main);color:#fff}.ci textarea{flex:1;min-width:0}
+.day{align-self:center;background:#fff;border-radius:8px;padding:3px 10px;font-size:12px;color:#666;box-shadow:0 1px 2px #0002}
+.m .at{display:block;text-align:right;font-size:10px;opacity:.65;color:inherit}
 #callBar{position:fixed;top:0;left:0;right:0;z-index:60;background:#222;color:#fff;display:flex;gap:8px;align-items:center;padding:14px}#callText{flex:1}</style>
 <script>
+const clock=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const dayName=t=>{const d=new Date(t),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);
+  return d.toDateString()===n.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+function bubbles(list){
+  let last='';const out=[];
+  for(const m of list){
+    const day=dayName(m.time);
+    if(day!==last){const s=document.createElement('div');s.className='day';s.textContent=day;out.push(s);last=day}
+    const e=document.createElement('div'),t=document.createElement('small');e.className='m'+(m.from===ME?' me':'');
+    e.textContent=m.t;t.className='at';t.textContent=clock(m.time);e.append(t);out.push(e);
+  }
+  return out;
+}
 let ME='c',room=null,unMsg=null,call=null;
 const chatRef=()=>store.collection('chats').doc(room);
 const oops=e=>alert(e.code==='permission-denied'?'Permission denied. Update Firestore rules.':'Error: '+(e.code||e.message));
 function openChat(id,title,text){
   if(!window.firebase||!firebase.auth().currentUser)return alert('Sign in with Google first.');
-  room=id;$('cTitle').textContent=title;$('chat').classList.remove('hide');if(text)$('cText').value=text;
+  room=id;$('cTitle').textContent=title;$('chat').classList.remove('hide');$('cText').value=text||'';
   if(unMsg)unMsg();
   unMsg=chatRef().collection('messages').orderBy('time').onSnapshot(q=>{
-    $('msgs').replaceChildren(...q.docs.map(d=>{const m=d.data(),e=document.createElement('div');e.className='m'+(m.from===ME?' me':'');e.textContent=m.t;return e}));
+    $('msgs').replaceChildren(...bubbles(q.docs.map(d=>d.data())));
     $('msgs').scrollTop=1e9;
-    chatRef().set(ME==='a'?{newA:false}:{newC:false},{merge:true}).catch(oops);
+    chatRef().set(ME==='a'?{newA:false,unread:0}:{newC:false},{merge:true}).catch(oops);
   },oops);
 }
 $('cBack').onclick=()=>{if(unMsg)unMsg();unMsg=null;$('chat').classList.add('hide')};
 $('cSend').onclick=async()=>{
   const t=$('cText').value.trim();if(!t)return;$('cText').value='';
-  const u=firebase.auth().currentUser,info={time:Date.now(),last:t.slice(0,60)};
-  if(ME==='c'){info.name=u.displayName||u.email;info.newA=true}else info.newC=true;
+  const u=firebase.auth().currentUser,info={time:Date.now(),last:t.slice(0,60),lastFrom:ME};
+  if(ME==='c'){info.name=u.displayName||u.email;info.newA=true;info.email=u.email;info.photo=u.photoURL||'';info.unread=firebase.firestore.FieldValue.increment(1)}else info.newC=true;
   try{await chatRef().set(info,{merge:true});await chatRef().collection('messages').add({t,from:ME,time:Date.now()})}
   catch(e){$('cText').value=t;oops(e)}
 };
@@ -286,12 +321,30 @@ $('cCall').onclick=async()=>{
 </script>
 <script>
 ME='a';$('cCall').classList.add('hide');
-let unA=[];
+let unA=[],chats=[];
+function drawChats(){
+  const q=$('wSearch').value.trim().toLowerCase();
+  $('total').textContent=chats.filter(x=>x.newA).length||'';
+  const rows=chats.filter(x=>`${x.name||''} ${x.email||''}`.toLowerCase().includes(q)).map(x=>{
+    const name=x.name||'Customer',b=btn('',()=>openChat(x.id,name),'chat'+(x.newA?' new':''));
+    let av=el('span',[...name][0].toUpperCase(),'av');
+    if(x.photo){av=el('img','','av');av.src=x.photo;av.alt='';av.referrerPolicy='no-referrer'}
+    const mid=el('span','','mid'),side=el('span','','side');
+    mid.append(el('span',name),el('small',x.email||''),el('span',(x.lastFrom==='a'?'You: ':'')+(x.last||''),'msg'));
+    if(x.time)side.append(el('div',dayName(x.time)),el('div',clock(x.time)));
+    if(x.newA)side.append(el('i',String(x.unread||'•')));
+    b.append(av,mid,side);return b;
+  });
+  if(!rows.length)rows.push(el('p',chats.length?'No customer matches.':'No messages yet.'));
+  $('inbox').replaceChildren(...rows);
+}
+$('openInbox').onclick=()=>{if(!firebase.auth().currentUser)return alert('Sign in with Google first.');$('wl').classList.remove('hide');drawChats()};
+$('wBack').onclick=()=>$('wl').classList.add('hide');
+$('wSearch').oninput=drawChats;
 firebase.auth().onAuthStateChanged(u=>{
   unA.forEach(f=>f());unA=[];
-  if(!u||u.email!=='mustakim363534@gmail.com'){endCall(true);$('cBack').click();$('inbox').replaceChildren();return}
-  unA.push(store.collection('chats').orderBy('time','desc').onSnapshot(q=>$('inbox').replaceChildren(...q.docs.map(d=>{
-    const x=d.data(),b=btn((x.newA?'🔴 ':'')+(x.name||'Customer')+': '+(x.last||''),()=>openChat(d.id,x.name||'Customer'),'alt');b.style.width='100%';return b})),oops));
+  if(!u||u.email!=='mustakim363534@gmail.com'){endCall(true);$('cBack').click();chats=[];$('wSearch').value='';drawChats();$('wBack').click();return}
+  unA.push(store.collection('chats').orderBy('time','desc').onSnapshot(q=>{chats=q.docs.map(d=>({id:d.id,...d.data()}));drawChats()},oops));
   unA.push(store.collection('calls').where('status','==','ringing').onSnapshot(q=>q.docs.forEach(d=>{
     const x=d.data();if(call||Date.now()-x.time>45000)return;
     const c=call={id:x.id,ref:d.ref,un:[],offer:x.offer};bar('📞 '+x.name+' is calling',true);watch(c);
