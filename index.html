@@ -179,7 +179,8 @@ function render(){
   $('manage').replaceChildren(...db.cakes.map(c=>{
     const r=el('div','','row');
     const t=el('span',`${c.name}, ৳${c.price}${c.stock?'':' (sold out)'}`);t.style.flex=1;
-    r.append(t,btn('Edit',()=>edit(c),'alt'),btn('Delete',()=>{
+    const i=pic(c.img);i.alt=c.name;i.style.cssText='width:56px;height:56px;flex:none;border-radius:10px';
+    r.append(i,t,btn('Edit',()=>edit(c),'alt'),btn('Delete',()=>{
       {cloud(()=>store.collection('cakes').doc(String(c.id)).delete(),'Cake deleted.');if(editing===c.id)edit()}
     },'alt'));
     const del=r.lastChild,run=del.onclick;
